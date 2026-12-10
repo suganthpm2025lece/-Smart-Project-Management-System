@@ -754,109 +754,193 @@ function App() {
   if (!user) {
     return (
       <main className="auth-page">
-        <section className="auth-card">
-          <a className="auth-brand" href="/" aria-label="SmartPM home">
-            <span className="brand-mark">
-              <Sparkles size={19} />
-            </span>
+        <div className="auth-layout">
+          <section className="auth-showcase" aria-label="SmartPM workspace">
+            <a className="auth-brand" href="/" aria-label="SmartPM home">
+              <span className="brand-mark">
+                <Sparkles size={19} />
+              </span>
 
-            <span className="brand-name">
-              <strong>SmartPM</strong>
-              <small>PROJECT MANAGEMENT</small>
-            </span>
-          </a>
+              <span className="brand-name">
+                <strong>SmartPM</strong>
+                <small>PROJECT MANAGEMENT</small>
+              </span>
+            </a>
 
-          <p className="eyebrow">
-            {authMode === 'login' ? 'WELCOME BACK' : 'GET STARTED'}
-          </p>
+            <div className="auth-showcase-copy">
+              <p className="eyebrow">MAKE ROOM FOR BIG IDEAS</p>
+              <h2>
+                Great work
+                <br />
+                <span>moves forward.</span>
+              </h2>
+              <p>
+                Bring your projects, people, and next big wins together in one
+                calm, clear workspace.
+              </p>
+            </div>
 
-          <h1>
-            {authMode === 'login'
-              ? 'Sign in to your workspace'
-              : 'Create your account'}
-          </h1>
+            <div className="auth-preview" aria-hidden="true">
+              <div className="preview-orbit preview-orbit-one" />
+              <div className="preview-orbit preview-orbit-two" />
+              <div className="preview-topline">
+                <span className="preview-window-dots">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                <span>YOUR WORKSPACE</span>
+                <Sparkles size={15} />
+              </div>
 
-          <p className="auth-description">
-            {authMode === 'login'
-              ? 'Sign in to access your projects, tasks, and team.'
-              : 'Create an account to start managing your projects.'}
-          </p>
+              <div className="preview-project">
+                <div>
+                  <small>PRODUCT LAUNCH</small>
+                  <strong>Build something brilliant</strong>
+                </div>
+                <span className="preview-project-icon">
+                  <ArrowUpRight size={17} />
+                </span>
+              </div>
 
-          {authError && (
-            <p className="api-error" role="alert">
-              {authError}
+              <div className="preview-progress">
+                <div className="preview-progress-label">
+                  <span>Project progress</span>
+                  <strong>72%</strong>
+                </div>
+                <div className="preview-progress-track">
+                  <span />
+                </div>
+              </div>
+
+              <div className="preview-task-list">
+                <div className="preview-task">
+                  <CheckCircle2 size={17} />
+                  <span>Map out the big idea</span>
+                  <small>DONE</small>
+                </div>
+                <div className="preview-task">
+                  <span className="preview-task-pending" />
+                  <span>Bring the team together</span>
+                  <small className="preview-task-active">IN PROGRESS</small>
+                </div>
+              </div>
+
+              <div className="preview-floating-note">
+                <span className="preview-note-icon">
+                  <Sparkles size={15} />
+                </span>
+                <span>
+                  <strong>Nice momentum!</strong>
+                  <small>Your team is on a roll</small>
+                </span>
+                <span className="preview-note-sparkle">✦</span>
+              </div>
+            </div>
+
+            <div className="auth-showcase-footer">
+              <span><CheckCircle2 size={15} /> Projects, made clearer</span>
+              <span><CheckCircle2 size={15} /> Teams, moving together</span>
+            </div>
+          </section>
+
+          <section className="auth-card">
+            <p className="eyebrow">
+              {authMode === 'login' ? 'WELCOME BACK' : 'GET STARTED'}
             </p>
-          )}
 
-          <form className="auth-form" onSubmit={submitAuth}>
-            {authMode === 'register' && (
-              <label>
-                Name
-                <input
-                  name="name"
-                  autoComplete="name"
-                  required
-                  minLength={2}
-                  maxLength={80}
-                />
-              </label>
+            <h1>
+              {authMode === 'login'
+                ? 'Sign in to your workspace'
+                : 'Create your account'}
+            </h1>
+
+            <p className="auth-description">
+              {authMode === 'login'
+                ? 'Sign in to access your projects, tasks, and team.'
+                : 'Create an account to start managing your projects.'}
+            </p>
+
+            {authError && (
+              <p className="api-error" role="alert">
+                {authError}
+              </p>
             )}
 
-            <label>
-              Email
-              <input
-                name="email"
-                type="email"
-                autoComplete="email"
-                required
-                maxLength={254}
-              />
-            </label>
+            <form className="auth-form" onSubmit={submitAuth}>
+              {authMode === 'register' && (
+                <label>
+                  Name
+                  <input
+                    name="name"
+                    autoComplete="name"
+                    required
+                    minLength={2}
+                    maxLength={80}
+                  />
+                </label>
+              )}
 
-            <label>
-              Password
-              <input
-                name="password"
-                type="password"
-                autoComplete={
-                  authMode === 'login'
-                    ? 'current-password'
-                    : 'new-password'
-                }
-                required
-                minLength={8}
-              />
-            </label>
+              <label>
+                Email
+                <input
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  required
+                  maxLength={254}
+                />
+              </label>
 
-            <button
-              className="primary-button auth-submit"
-              type="submit"
-              disabled={isAuthSubmitting}
-            >
-              {isAuthSubmitting
-                ? 'Please wait…'
-                : authMode === 'login'
-                  ? 'Sign in'
-                  : 'Create account'}
-            </button>
-          </form>
+              <label>
+                Password
+                <input
+                  name="password"
+                  type="password"
+                  autoComplete={
+                    authMode === 'login'
+                      ? 'current-password'
+                      : 'new-password'
+                  }
+                  required
+                  minLength={8}
+                />
+              </label>
 
-          <p className="auth-switch">
-            {authMode === 'login'
-              ? 'New to SmartPM?'
-              : 'Already have an account?'}{' '}
+              <button
+                className="primary-button auth-submit"
+                type="submit"
+                disabled={isAuthSubmitting}
+              >
+                {isAuthSubmitting
+                  ? 'Please wait…'
+                  : authMode === 'login'
+                    ? 'Sign in'
+                    : 'Create account'}
+                {!isAuthSubmitting && <ArrowUpRight size={17} />}
+              </button>
+            </form>
 
-            <button
-              type="button"
-              onClick={() => {
-                setAuthMode(authMode === 'login' ? 'register' : 'login')
-                setAuthError('')
-              }}
-            >
-              {authMode === 'login' ? 'Create account' : 'Sign in'}
-            </button>
-          </p>
-        </section>
+            <p className="auth-switch">
+              {authMode === 'login'
+                ? 'New to SmartPM?'
+                : 'Already have an account?'}{' '}
+
+              <button
+                type="button"
+                onClick={() => {
+                  setAuthMode(authMode === 'login' ? 'register' : 'login')
+                  setAuthError('')
+                }}
+              >
+                {authMode === 'login' ? 'Create account' : 'Sign in'}
+              </button>
+            </p>
+            <p className="auth-card-footnote">
+              A little more focus. A lot more forward.
+            </p>
+          </section>
+        </div>
       </main>
     )
   }
