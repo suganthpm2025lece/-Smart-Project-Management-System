@@ -1,9 +1,11 @@
+
 import {
   BarChart3,
   CheckSquare,
   FolderKanban,
   LayoutDashboard,
   Users,
+  ChevronRight,
 } from 'lucide-react'
 
 const navigation = [
@@ -13,44 +15,101 @@ const navigation = [
   { label: 'Team', Icon: Users },
 ]
 
-function Sidebar({ activeSection, onNavigate }) {
+function Sidebar({
+  activeSection,
+  onNavigate,
+  taskCount,
+  projectCount,
+  onOpenGuide,
+}) {
+  const isActive = (label) => activeSection === label
+
   return (
     <aside className="sidebar">
-      <div className="sidebar-label">WORKSPACE</div>
+
+      {/* WORKSPACE NAVIGATION */}
+      <div className="sidebar-label">
+        WORKSPACE
+      </div>
+
       <nav className="sidebar-nav" aria-label="Main navigation">
         {navigation.map(({ label, Icon }) => (
           <button
             key={label}
-            className={`nav-item${activeSection === label ? ' is-active' : ''}`}
+            className={`nav-item${isActive(label) ? ' is-active' : ''}`}
             type="button"
-            aria-current={activeSection === label ? 'page' : undefined}
+            aria-current={isActive(label) ? 'page' : undefined}
             onClick={() => onNavigate(label)}
           >
-            <Icon size={18} />
+            <Icon size={19} strokeWidth={1.8} />
+
             <span>{label}</span>
-            {label === 'Tasks' && <span className="nav-count">3</span>}
+
+            {label === 'Tasks' && (
+              <span className="nav-count">
+                {taskCount ?? 0}
+              </span>
+            )}
+
+            {label === 'Projects' && (
+              <span className="nav-count">
+                {projectCount ?? 0}
+              </span>
+            )}
+
+            {isActive(label) && (
+              <ChevronRight
+                className="nav-active-arrow"
+                size={15}
+              />
+            )}
           </button>
         ))}
       </nav>
 
+      {/* DIVIDER */}
       <div className="sidebar-divider" />
-      <div className="sidebar-label">INSIGHTS</div>
+
+      {/* INSIGHTS */}
+      <div className="sidebar-label">
+        INSIGHTS
+      </div>
+
       <button
-        className={`nav-item${activeSection === 'Reports' ? ' is-active' : ''}`}
+        className={`nav-item${isActive('Reports') ? ' is-active' : ''}`}
         type="button"
+        aria-current={isActive('Reports') ? 'page' : undefined}
         onClick={() => onNavigate('Reports')}
       >
-        <BarChart3 size={18} />
+        <BarChart3 size={19} strokeWidth={1.8} />
         <span>Reports</span>
+
+        {isActive('Reports') && (
+          <ChevronRight
+            className="nav-active-arrow"
+            size={15}
+          />
+        )}
       </button>
 
-      <div className="sidebar-footer">
-        <div className="sidebar-help-mark">?</div>
-        <div>
+      {/* WORKSPACE GUIDE */}
+      <button
+        className="sidebar-footer"
+        type="button"
+        onClick={onOpenGuide}
+      >
+        <div className="sidebar-help-mark">
+          ?
+        </div>
+
+        <div className="sidebar-help-copy">
           <strong>Need a hand?</strong>
           <span>Workspace guide</span>
         </div>
-      </div>
+
+        <ChevronRight size={15} className="sidebar-help-arrow" />
+      </button>
+
     </aside>
   )
 }

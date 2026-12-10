@@ -1,5 +1,6 @@
 import Project from '../models/Project.js'
 import Task from '../models/Task.js'
+import TeamMember from '../models/TeamMember.js'
 import httpError from '../middleware/httpError.js'
 
 async function requireOwnedProject(projectId, userId) {
@@ -16,6 +17,20 @@ async function requireOwnedProject(projectId, userId) {
   return project
 }
 
+async function requireOwnedTeamMember(assigneeId, userId) {
+  if (!assigneeId) {
+    return null
+  }
+
+  const member = await TeamMember.findOne({ _id: assigneeId, owner: userId })
+
+  if (!member) {
+    throw httpError(404, 'Team member not found')
+  }
+
+  return member
+}
+
 export async function listTasks(request, response) {
   const filter = { owner: request.user.id }
 
@@ -24,8 +39,26 @@ export async function listTasks(request, response) {
     filter.project = request.query.projectId
   }
 
+  if (request.query.status) {
+    filter.status = request.query.status
+  }
+
+  if (request.query.priority) {
+    filter.priority = request.query.priority
+  }
+
+  if (request.query.assigneeId) {
+    if (request.query.assigneeId === 'unassigned') {
+      filter.assignee = null
+    } else {
+      await requireOwnedTeamMember(request.query.assigneeId, request.user.id)
+      filter.assignee = request.query.assigneeId
+    }
+  }
+
   const tasks = await Task.find(filter)
-    .populate('project', 'name')
+    .populate('project', 'name color')
+    .populate('assignee', 'name role avatarColor status')
     .sort({ updatedAt: -1 })
 
   response.json({ tasks })
@@ -33,6 +66,7 @@ export async function listTasks(request, response) {
 
 export async function createTask(request, response) {
   await requireOwnedProject(request.body.projectId, request.user.id)
+  const assignee = await requireOwnedTeamMember(request.body.assigneeId, request.user.id)
 
   const task = await Task.create({
     title: request.body.title,
@@ -41,10 +75,14 @@ export async function createTask(request, response) {
     priority: request.body.priority,
     deadline: request.body.deadline || null,
     project: request.body.projectId,
+    assignee: assignee ? assignee.id : null,
     owner: request.user.id,
   })
 
-  await task.populate('project', 'name')
+  await task.populate([
+    { path: 'project', select: 'name color' },
+    { path: 'assignee', select: 'name role avatarColor status' },
+  ])
   response.status(201).json({ task })
 }
 
@@ -52,7 +90,9 @@ export async function getTask(request, response) {
   const task = await Task.findOne({
     _id: request.params.taskId,
     owner: request.user.id,
-  }).populate('project', 'name')
+  })
+    .populate('project', 'name color')
+    .populate('assignee', 'name role avatarColor status')
 
   if (!task) {
     throw httpError(404, 'Task not found')
@@ -78,6 +118,15 @@ export async function updateTask(request, response) {
     updates.project = request.body.projectId
   }
 
+  if (request.body.assigneeId !== undefined) {
+    if (!request.body.assigneeId) {
+      updates.assignee = null
+    } else {
+      await requireOwnedTeamMember(request.body.assigneeId, request.user.id)
+      updates.assignee = request.body.assigneeId
+    }
+  }
+
   if (Object.keys(updates).length === 0) {
     throw httpError(400, 'Provide task fields to update')
   }
@@ -86,7 +135,9 @@ export async function updateTask(request, response) {
     { _id: request.params.taskId, owner: request.user.id },
     updates,
     { new: true, runValidators: true },
-  ).populate('project', 'name')
+  )
+    .populate('project', 'name color')
+    .populate('assignee', 'name role avatarColor status')
 
   if (!task) {
     throw httpError(404, 'Task not found')

@@ -1,10 +1,8 @@
 import 'dotenv/config'
 import cors from 'cors'
 import express from 'express'
-import connectDatabase from './config/db.js'
-import authRoutes from './routes/authRoutes.js'
-import projectRoutes from './routes/projectRoutes.js'
-import taskRoutes from './routes/taskRoutes.js'
+import apiRoutes from './api/index.js'
+import connectDatabase from './config/Db.js'
 import errorHandler from './middleware/errorHandler.js'
 import notFound from './middleware/notFound.js'
 
@@ -26,14 +24,7 @@ app.use(cors({
   },
 }))
 app.use(express.json({ limit: '1mb' }))
-
-app.get('/api/health', (_request, response) => {
-  response.json({ status: 'ok' })
-})
-
-app.use('/api/auth', authRoutes)
-app.use('/api/projects', projectRoutes)
-app.use('/api/tasks', taskRoutes)
+app.use('/api', apiRoutes)
 app.use(notFound)
 app.use(errorHandler)
 

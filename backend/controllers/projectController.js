@@ -13,6 +13,8 @@ export async function createProject(request, response) {
   const project = await Project.create({
     name: request.body.name,
     description: request.body.description,
+    color: request.body.color || '#6682ca',
+    status: request.body.status || 'Active',
     owner: request.user.id,
   })
 
@@ -35,14 +37,14 @@ export async function getProject(request, response) {
 export async function updateProject(request, response) {
   const updates = {}
 
-  for (const field of ['name', 'description']) {
+  for (const field of ['name', 'description', 'color', 'status']) {
     if (request.body[field] !== undefined) {
       updates[field] = request.body[field]
     }
   }
 
   if (Object.keys(updates).length === 0) {
-    throw httpError(400, 'Provide a project name or description to update')
+    throw httpError(400, 'Provide project fields to update')
   }
 
   const project = await Project.findOneAndUpdate(

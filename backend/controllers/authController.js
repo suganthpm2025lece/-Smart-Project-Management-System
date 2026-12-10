@@ -1,5 +1,6 @@
 import bcrypt from 'bcryptjs'
 import jwt from 'jsonwebtoken'
+import TeamMember from '../models/TeamMember.js'
 import User from '../models/User.js'
 import httpError from '../middleware/httpError.js'
 
@@ -37,6 +38,15 @@ export async function register(request, response) {
     name: name.trim(),
     email: email.trim().toLowerCase(),
     password: await bcrypt.hash(password, 12),
+  })
+
+  await TeamMember.create({
+    name: user.name,
+    email: user.email,
+    role: 'Workspace owner',
+    status: 'Active',
+    avatarColor: '#e8edfb',
+    owner: user._id,
   })
 
   response.status(201).json(authResponse(user))

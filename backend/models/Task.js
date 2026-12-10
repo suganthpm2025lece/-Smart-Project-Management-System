@@ -34,6 +34,12 @@ const taskSchema = new mongoose.Schema(
       required: true,
       index: true,
     },
+    assignee: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'TeamMember',
+      default: null,
+      index: true,
+    },
     owner: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User',

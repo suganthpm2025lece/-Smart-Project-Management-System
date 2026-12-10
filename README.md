@@ -1,14 +1,24 @@
 # Smart Project Management System
 
-A responsive React and Vite dashboard shell for organizing project tasks.
+A full-stack project management application built with React, Vite, Express, and MongoDB.
 
 ## Requirements
 
 - Node.js 20.19+ or 22.12+
 - npm
-- MongoDB, if you later enable the backend API
+- MongoDB (local or MongoDB Atlas)
 
-## Run the frontend
+## Run the app
+
+Start the backend in one terminal:
+
+```powershell
+cd backend
+npm install
+npm run dev
+```
+
+Start the frontend in a second terminal:
 
 ```powershell
 cd frontend
@@ -16,30 +26,32 @@ npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite, usually `http://localhost:5173`.
+Open the local URL printed by Vite, usually `http://localhost:5173`. The Vite
+development server proxies `/api` requests to the backend on port `5000`.
+Register or sign in to load your projects, tasks, team members, notifications,
+and live reports from MongoDB. The API health check is available at
+`http://localhost:5000/api/health`.
 
-## Run the backend
-
-Install and start MongoDB, then configure the backend environment:
+For the backend, install and start MongoDB, then configure its environment:
 
 ```powershell
 cd backend
 Copy-Item .env.example .env
-npm install
-npm run dev
 ```
 
 Set `MONGO_URI` to your MongoDB connection string and replace `JWT_SECRET` with a
-private random value of at least 16 characters in `backend/.env`. The API listens
-on port `5000` by default; `GET /api/health` reports whether it is available.
+private random value of at least 16 characters in `backend/.env`.
 
 ## API overview
 
+- `GET /api/health`
 - `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`
 - `GET`, `POST /api/projects`; `GET`, `PATCH`, `DELETE /api/projects/:projectId`
 - `GET`, `POST /api/tasks`; `GET`, `PATCH`, `DELETE /api/tasks/:taskId`
+- `GET`, `POST /api/team`; `PATCH`, `DELETE /api/team/:memberId`
+- `GET /api/reports/summary`, `GET /api/reports/notifications`
 
-Project and task routes require `Authorization: Bearer <token>`. Tasks belong to
-a project and support `Pending`, `In Progress`, or `Completed` status and `Low`,
-`Medium`, or `High` priority. The frontend dashboard still uses sample tasks;
-it does not yet call these API routes.
+Protected routes require `Authorization: Bearer <token>`. The frontend stores the
+login token, syncs views via React Router (`/dashboard`, `/projects`, `/tasks`,
+`/team`, `/reports`), and keeps projects, tasks, team assignments, alerts, and
+analytics synchronized with MongoDB.
