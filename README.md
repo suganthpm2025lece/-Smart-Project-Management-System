@@ -32,6 +32,9 @@ requests to the hosted backend at
 configuration proxies `/api` to the same hosted backend, so production requests
 remain same-origin and avoid CORS preflight errors. Set `VITE_API_URL` to
 override the API base URL.
+
+The backend CORS allowlist includes both the hosted frontend origin and the
+Vercel frontend origin.
 Register or sign in to load your projects, tasks, team members, notifications,
 and live reports from MongoDB. The API health check is available at
 `https://smart-project-management-system-kbx7.onrender.com/api/health`.

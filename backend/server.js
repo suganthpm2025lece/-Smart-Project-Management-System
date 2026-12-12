@@ -7,10 +7,16 @@ import errorHandler from './middleware/errorHandler.js'
 import notFound from './middleware/notFound.js'
 
 const app = express()
-const allowedOrigins = (process.env.CLIENT_URL)
+const configuredOrigins = (process.env.CLIENT_URL || '')
   .split(',')
   .map((origin) => origin.trim())
   .filter(Boolean)
+const allowedOrigins = [
+  ...new Set([
+    ...configuredOrigins,
+    'https://smart-project-management-system-chi.vercel.app',
+  ]),
+]
 
 app.disable('x-powered-by')
 app.use(cors({
