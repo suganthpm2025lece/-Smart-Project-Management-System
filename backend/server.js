@@ -2,12 +2,12 @@ import 'dotenv/config'
 import cors from 'cors'
 import express from 'express'
 import apiRoutes from './api/index.js'
-import connectdatabase from './config/db.js'
+import connectDatabase from './config/db.js'
 import errorHandler from './middleware/errorHandler.js'
 import notFound from './middleware/notFound.js'
 
 const app = express()
-const allowedOrigins = (process.env.CLIENT_URL || 'https://smart-project-management-system-kbx7.onrender.com')
+const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
   .split(',')
   .map((origin) => origin.trim())
   .filter(Boolean)
@@ -39,7 +39,7 @@ async function startServer() {
     throw new Error('PORT must be a valid TCP port')
   }
 
-  await connectdatabase()
+  await connectDatabase()
 
   app.listen(port, () => {
     console.log(`Backend listening on http://localhost:${port}`)
