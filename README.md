@@ -26,8 +26,10 @@ npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite, usually `https://smart-project-management-system-kbx7.onrender.com`. The Vite
-development server proxies `/api` requests to the backend on port `5000`.
+Open the local URL printed by Vite. The Vite development server proxies `/api`
+requests to the hosted backend at
+`https://smart-project-management-system-kbx7.onrender.com`. Production builds
+use that hosted API directly. Set `VITE_API_URL` to override it.
 Register or sign in to load your projects, tasks, team members, notifications,
 and live reports from MongoDB. The API health check is available at
 `https://smart-project-management-system-kbx7.onrender.com/api/health`.
