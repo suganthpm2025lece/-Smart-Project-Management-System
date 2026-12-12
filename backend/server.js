@@ -2,7 +2,7 @@ import 'dotenv/config'
 import cors from 'cors'
 import express from 'express'
 import apiRoutes from './api/index.js'
-import connectDatabase from './config/db.js'
+import connectdatabase from './config/db.js'
 import errorHandler from './middleware/errorHandler.js'
 import notFound from './middleware/notFound.js'
 
@@ -39,7 +39,7 @@ async function startServer() {
     throw new Error('PORT must be a valid TCP port')
   }
 
-  await connectDatabase()
+  await connectdatabase()
 
   app.listen(port, () => {
     console.log(`Backend listening on http://localhost:${port}`)

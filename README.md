@@ -30,7 +30,7 @@ Open the local URL printed by Vite, usually `http://localhost:5173`. The Vite
 development server proxies `/api` requests to the backend on port `5000`.
 Register or sign in to load your projects, tasks, team members, notifications,
 and live reports from MongoDB. The API health check is available at
-`http://localhost:5000/api/health`.
+`https://smart-project-management-system-kbx7.onrender.com/api/health`.
 
 For the backend, install and start MongoDB, then configure its environment:
 
