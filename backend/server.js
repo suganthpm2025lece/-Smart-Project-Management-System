@@ -2,7 +2,7 @@ import 'dotenv/config'
 import cors from 'cors'
 import express from 'express'
 import apiRoutes from './api/index.js'
-import connectDatabase from './config/Db.js'
+import connectDatabase from './config/db.js'
 import errorHandler from './middleware/errorHandler.js'
 import notFound from './middleware/notFound.js'
 
