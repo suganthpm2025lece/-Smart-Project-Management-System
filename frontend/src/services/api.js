@@ -1,10 +1,7 @@
 import axios from 'axios'
 
-const hostedApiUrl = 'https://smart-project-management-system-kbx7.onrender.com/api'
-
 const client = axios.create({
-  baseURL: import.meta.env.VITE_API_URL
-    || (import.meta.env.PROD ? hostedApiUrl : '/api'),
+  baseURL: import.meta.env.VITE_API_URL || '/api',
 })
 
 client.interceptors.request.use((config) => {

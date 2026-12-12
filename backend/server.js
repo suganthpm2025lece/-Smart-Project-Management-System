@@ -7,7 +7,7 @@ import errorHandler from './middleware/errorHandler.js'
 import notFound from './middleware/notFound.js'
 
 const app = express()
-const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
+const allowedOrigins = (process.env.CLIENT_URL)
   .split(',')
   .map((origin) => origin.trim())
   .filter(Boolean)
