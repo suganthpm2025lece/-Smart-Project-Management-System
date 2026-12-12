@@ -11,7 +11,7 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': {
-        target: 'http://localhost:5000',
+        target: 'https://smart-project-management-system-kbx7.onrender.com',
         changeOrigin: true,
         configure: (proxy) => {
           proxy.on('proxyReq', (proxyRequest) => proxyRequest.removeHeader('origin'))
